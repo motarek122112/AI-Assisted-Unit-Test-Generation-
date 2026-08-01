@@ -26,8 +26,17 @@ MODEL_NAME: Final[str] = os.environ.get(
     "openai/gpt-oss-20b",
 )
 
-MAX_ATTEMPTS: Final[int] = 3
+MAX_ATTEMPTS: Final[int] = int(
+    os.environ.get("GROQ_MAX_ATTEMPTS", "3")
+)
 
+TEMPERATURE: Final[float] = float(
+    os.environ.get("GROQ_TEMPERATURE", "0.1")
+)
+
+MAX_COMPLETION_TOKENS: Final[int] = int(
+    os.environ.get("GROQ_MAX_TOKENS", "2500")
+)
 
 def _build_prompt(
     function_name: str,
@@ -211,8 +220,8 @@ def _call_live_model(
                     "content": prompt,
                 },
             ],
-            temperature=0.1,
-            max_completion_tokens=2500,
+            temperature=TEMPERATURE,
+            max_completion_tokens=MAX_COMPLETION_TOKENS,
             reasoning_effort="low",
         )
 
