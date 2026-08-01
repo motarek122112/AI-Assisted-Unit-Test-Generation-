@@ -38,7 +38,11 @@ def main():
 
     for name, source in function_sources.items():
         print(f"Generating tests for: {name}()")
-        test_code = generate_tests_for_function(name, source)
+        try:
+            test_code = generate_tests_for_function(name, source)
+        except Exception as exc:
+            print(f" ERROR: Could not generate tests for {name}: {exc}")
+            continue
         try:
             ast.parse(test_code)
         except SyntaxError as exc:
