@@ -1,6 +1,6 @@
 # AI-Assisted Unit Test Generation — Phase 1 Prototype (v2: Real Dataset)
 
-SW 403 — AI in Modern Software Engineering — Summer 2026
+SW 403 — AI in Modern Software Engineering — 2026
 Zewail City of Science and Technology, School of Computational Sciences and AI
 
 ## What changed from v1
