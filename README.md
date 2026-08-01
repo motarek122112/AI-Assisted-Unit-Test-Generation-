@@ -37,8 +37,8 @@ phase1_project/
 │   └── main.py                 # Orchestrates the full pipeline
 ├── results/                    # early_results.json / early_results.md (produced by evaluate.py)
 ├── dataset_docs/
-│   └── dataset_description.md
-├── requirements.txt
+│   └── dataset_description.md  #dataset dsciption
+├── requirements.txt            #all of the needed libraries 
 └── README.md
 ```
 
