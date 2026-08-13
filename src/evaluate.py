@@ -18,6 +18,7 @@ Outputs:
     results/early_results.json
     results/early_results.md
 """
+# Improved hallucination reporting.
 
 from __future__ import annotations
 
@@ -58,6 +59,27 @@ def count_test_functions(filepath: Path) -> list[str]:
     )
 
 
+class PytestExecutionTimeoutError(RuntimeError):
+    """
+    Raised when the pytest subprocess itself does not return within the
+    hard wall-clock timeout below. This is a distinct failure mode from
+    a normal per-test timeout (--timeout=N, handled by pytest-timeout):
+    it exists as a safety net for cases where a single CPU-bound
+    generated test (e.g. a naive-recursive fib(35) call, which is
+    exponential-time and can run for minutes) causes the whole pytest
+    process to become unresponsive rather than cleanly failing that one
+    test. Callers (see src/multi_run.py) catch this and skip to the
+    next run instead of the whole experiment crashing.
+    """
+
+
+# Hard wall-clock ceiling for the entire pytest subprocess, independent
+# of the per-test --timeout below. Generously large so it essentially
+# never fires for well-behaved test files, but guarantees the pipeline
+# cannot hang indefinitely on a single pathological generated test.
+PYTEST_SUBPROCESS_TIMEOUT_SECONDS = 300
+
+
 def run_pytest_json(target_dir: Path) -> dict[str, Any]:
     """
     Run pytest and return the generated JSON report.
@@ -81,19 +103,36 @@ def run_pytest_json(target_dir: Path) -> dict[str, Any]:
         "-q",
         "--tb=line",
         "--continue-on-collection-errors",
-        "--timeout=5",
+        "--timeout=8",
+        "--timeout-method=thread",
         "--json-report",
         f"--json-report-file={report_path}",
     ]
 
-    completed = subprocess.run(
-        command,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        cwd=str(ROOT),
-    )
+    try:
+        completed = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            cwd=str(ROOT),
+            timeout=PYTEST_SUBPROCESS_TIMEOUT_SECONDS,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise PytestExecutionTimeoutError(
+            "The pytest subprocess did not finish within "
+            f"{PYTEST_SUBPROCESS_TIMEOUT_SECONDS}s and was killed. This "
+            "usually means a generated test called a naive-recursive "
+            "function (e.g. fib) with an input large enough to make it "
+            "exponential-time (pytest-timeout's thread-based per-test "
+            "timeout cannot forcibly stop a pure-Python CPU-bound loop "
+            "on Windows, only flag it). This run is being skipped; see "
+            "src/multi_run.py, which treats this as a recoverable "
+            "per-run failure rather than aborting the whole experiment.\n\n"
+            f"Partial stdout (may be empty): {exc.stdout}\n"
+            f"Partial stderr (may be empty): {exc.stderr}"
+        ) from exc
 
     if not report_path.exists():
         raise RuntimeError(

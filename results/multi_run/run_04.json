@@ -1,0 +1,36 @@
+{
+  "total_generated_tests": 66,
+  "passed": 62,
+  "failed_assertions": 4,
+  "malformed_generations": 0,
+  "correctness_rate_percent": 93.9,
+  "hallucination_rate_percent": 6.1,
+  "hallucinations": [
+    {
+      "test": "generated_tests/test_anti_shuffle.py::test_invalid_input_non_string",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "E   AttributeError: 'int' object has no attribute 'split'"
+    },
+    {
+      "test": "generated_tests/test_multiply.py::test_negative_numbers",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "     +  where 6 = multiply(-7, -8)"
+    },
+    {
+      "test": "generated_tests/test_sum_odd_at_even_indices.py::test_edge_case_no_odd_at_even_indices",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "     +  where 9 = sum_odd_at_even_indices([1, 2, 3, 4, 5])"
+    },
+    {
+      "test": "generated_tests/test_truncate_number.py::test_truncate_number_normal",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "     +  where 0.12299999999999933 = truncate_number(10.123)"
+    }
+  ],
+  "attempt_number": 10,
+  "run_index": 4
+}

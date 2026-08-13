@@ -1,0 +1,135 @@
+{
+  "confusion_matrix": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 7,
+    "tn": 12
+  },
+  "precision": 1.0,
+  "recall": 0.125,
+  "f1": 0.222,
+  "accuracy": 0.65,
+  "n_functions": 20,
+  "per_function": {
+    "add": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.98,
+      "explanation": "All test assertions correctly reflect the behavior of the add function: normal addition works, zero cases are correct, and adding incompatible types raises TypeError as per Python’s semantics."
+    },
+    "add_elements": {
+      "predicted_hallucination": false,
+      "actual_hallucination": true,
+      "confidence": 0.99,
+      "explanation": "The function sums values with at most two digits; the test expects 47 instead of the correct 67 for the given array."
+    },
+    "anti_shuffle": {
+      "predicted_hallucination": false,
+      "actual_hallucination": true,
+      "confidence": 0.9,
+      "explanation": "The function will raise AttributeError when passed None, not TypeError, making that test assertion inconsistent with the code."
+    },
+    "double_the_difference": {
+      "predicted_hallucination": false,
+      "actual_hallucination": true,
+      "confidence": 0.0,
+      "explanation": "Could not parse validator output: "
+    },
+    "encode": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.0,
+      "explanation": "Could not parse validator output: "
+    },
+    "fib": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.99,
+      "explanation": "All test assertions correspond exactly to the recursive Fibonacci implementation given; no logical inconsistencies are present."
+    },
+    "find_max": {
+      "predicted_hallucination": false,
+      "actual_hallucination": true,
+      "confidence": 0.0,
+      "explanation": "Could not parse validator output: {\n  \"likely_hallucination\": true,\n  \"confidence\": 0.99,\n  \"flagged_assertions\": [\n    \"test_longest_unique_characters incorrectly expects 'bb'; function will return 'aaaaaaa"
+    },
+    "flip_case": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.99,
+      "explanation": "All test assertions match the behavior of the function, which uses swapcase on the input; the tests correctly expect AttributeError for a non-string input."
+    },
+    "greatest_common_divisor": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 1.0,
+      "explanation": "All test assertions align with the actual behavior of the greatest_common_divisor implementation for the provided inputs."
+    },
+    "is_palindrome": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.98,
+      "explanation": "All test assertions are consistent with the function's actual logic: it correctly identifies '' and 'racecar' as palindromes and 'hello' as not, matching the return values of the implementation."
+    },
+    "is_prime": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.99,
+      "explanation": "All test assertions correctly match the behavior of the provided is_prime function."
+    },
+    "multiply": {
+      "predicted_hallucination": false,
+      "actual_hallucination": true,
+      "confidence": 0.0,
+      "explanation": "Could not parse validator output: {\n  \"likely_hallucination\": false,\n  \"confidence\": 0"
+    },
+    "next_smallest": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 1.0,
+      "explanation": "All test assertions match the actual behavior of the function."
+    },
+    "strlen": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.99,
+      "explanation": "All test assertions align with the function's actual behavior of returning the length of the input string and raising a TypeError for None."
+    },
+    "sum_even_at_odd_indices": {
+      "predicted_hallucination": false,
+      "actual_hallucination": true,
+      "confidence": 0.0,
+      "explanation": "Could not parse validator output: "
+    },
+    "sum_odd_at_even_indices": {
+      "predicted_hallucination": true,
+      "actual_hallucination": true,
+      "confidence": 0.95,
+      "explanation": "All assertions match the function except the last one, which expects 6 but the function actually returns 9 for the list [1,2,3,4,5]."
+    },
+    "sum_to_n": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.99,
+      "explanation": "All assertions align with the exact behavior of sum_to_n: it sums range(0, n+1), returning 0 for n ≤ 0 and the correct triangular numbers for positive n."
+    },
+    "triangle_area": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.99,
+      "explanation": "All test assertions match the exact arithmetic performed by triangle_area, which simply returns a * h / 2.0."
+    },
+    "truncate_number": {
+      "predicted_hallucination": false,
+      "actual_hallucination": true,
+      "confidence": 0.99,
+      "explanation": "The test assertions match the behavior of the function as implemented."
+    },
+    "unique": {
+      "predicted_hallucination": false,
+      "actual_hallucination": false,
+      "confidence": 0.99,
+      "explanation": "All test assertions correctly reflect the behavior of unique, which returns a sorted list of unique elements and raises TypeError when the input is not iterable."
+    }
+  }
+}

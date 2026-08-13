@@ -7,8 +7,9 @@ def test_normal_behavior_single_word():
 def test_normal_behavior_multiple_words_and_punctuation():
     assert anti_shuffle('Hello World!!!') == 'Hello !!!Wdlor'
 
-def test_edge_case_multiple_consecutive_spaces():
-    assert anti_shuffle('a  b') == 'a  b'  # 'a' and 'b' remain unchanged, spaces preserved
+def test_edge_case_multiple_spaces():
+    # Preserve spaces; words are sorted individually
+    assert anti_shuffle('a  bc') == 'a  bc'
 
 def test_invalid_input_none_raises_type_error():
     with pytest.raises(TypeError):

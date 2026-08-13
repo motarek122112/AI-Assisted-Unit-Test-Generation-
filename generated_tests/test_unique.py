@@ -1,17 +1,15 @@
 import pytest
 from functions.target_functions import unique
 
-def test_unique_normal_behavior():
-    data = [5, 3, 5, 2, 3, 3, 9, 0, 123]
-    assert unique(data) == [0, 2, 3, 5, 9, 123]
+def test_normal_behavior():
+    assert unique([5, 3, 5, 2, 3, 3, 9, 0, 123]) == [0, 2, 3, 5, 9, 123]
 
-def test_unique_empty_list():
+def test_empty_list():
     assert unique([]) == []
 
-def test_unique_all_duplicates():
-    data = [7, 7, 7, 7]
-    assert unique(data) == [7]
+def test_all_duplicates():
+    assert unique([7, 7, 7, 7]) == [7]
 
-def test_unique_invalid_input_type():
+def test_invalid_input_none():
     with pytest.raises(TypeError):
         unique(None)
