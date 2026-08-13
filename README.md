@@ -1,6 +1,6 @@
 # AI-Assisted Unit Test Generation — Phase 1 Prototype (v2: Real Dataset)
 
-SW 403 — AI in Modern Software Engineering — 2026
+SW 403 — AI in Modern Software Engineering — Summer 2026
 Zewail City of Science and Technology, School of Computational Sciences and AI
 
 ## What changed from v1
@@ -37,8 +37,8 @@ phase1_project/
 │   └── main.py                 # Orchestrates the full pipeline
 ├── results/                    # early_results.json / early_results.md (produced by evaluate.py)
 ├── dataset_docs/
-│   └── dataset_description.md  #dataset dsciption
-├── requirements.txt            #all of the needed libraries 
+│   └── dataset_description.md
+├── requirements.txt
 └── README.md
 ```
 
@@ -82,3 +82,56 @@ immediately from the Groq console and generate a new one.
 
 See `results/early_results.md` after running `src/main.py` for the
 current run's numbers.
+
+---
+
+## Phase 2 additions
+
+Phase 2 adds a FastAPI service, a statistical multi-run evaluation
+protocol, an optional multi-agent validator/refiner, and a Streamlit
+dashboard — see `Phase2_Research_Report.docx` for full details and
+motivation (in particular, why single-run reporting was replaced with
+a repeated-run statistical protocol).
+
+### 1. Multi-run statistical evaluation (required before final submission)
+
+```bash
+export GROQ_API_KEY="your-key-here"
+python src/multi_run.py --runs 10
+```
+
+Produces `results/multi_run_summary.md` / `.json` with mean, standard
+deviation, min/max, an approximate 95% confidence interval, and a
+per-function volatility breakdown across N independent live runs.
+
+### 2. FastAPI service
+
+```bash
+uvicorn src.api:app --reload --port 8000
+```
+
+Interactive docs: http://127.0.0.1:8000/docs
+Endpoints: `GET /health`, `POST /generate-test`, `POST /run-pipeline`,
+`GET /results/latest`, `GET /results/multi-run`.
+
+### 3. Multi-agent validator/refiner (optional, +1% bonus)
+
+```bash
+python src/generate_tests.py         # (re)generate AI tests
+python src/evaluate_validator.py     # validator vs. real pytest ground truth
+```
+
+Produces `results/validator_evaluation.md` / `.json` with precision,
+recall, F1, and accuracy for the validator agent as a hallucination
+detector, plus a per-function confusion breakdown. Implemented as a
+two-node LangGraph workflow (`src/validator_agent.py`): validate then
+conditionally refine.
+
+### 4. Dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Visualizes the latest single run, the multi-run distribution, and the
+validator agent's confusion matrix.

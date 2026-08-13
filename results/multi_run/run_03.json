@@ -1,0 +1,66 @@
+{
+  "total_generated_tests": 72,
+  "passed": 63,
+  "failed_assertions": 9,
+  "malformed_generations": 0,
+  "correctness_rate_percent": 87.5,
+  "hallucination_rate_percent": 12.5,
+  "hallucinations": [
+    {
+      "test": "generated_tests/test_add_elements.py::test_partial_k_with_mixed_lengths",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "     +  where 67 = add_elements([1, 22, 333, 44, 5555], 4)"
+    },
+    {
+      "test": "generated_tests/test_anti_shuffle.py::test_invalid_input_type",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "E   AttributeError: 'NoneType' object has no attribute 'split'"
+    },
+    {
+      "test": "generated_tests/test_double_the_difference.py::test_invalid_input_non_integer",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "E   TypeError: '>' not supported between instances of 'str' and 'int'"
+    },
+    {
+      "test": "generated_tests/test_find_max.py::test_edge_case_all_same_unique",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "      + aaaaaaa"
+    },
+    {
+      "test": "generated_tests/test_greatest_common_divisor.py::test_negative_inputs",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "     +  where -7 = greatest_common_divisor(14, -21)"
+    },
+    {
+      "test": "generated_tests/test_multiply.py::test_single_digit_inputs",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "     +  where 42 = multiply(-3, -4)"
+    },
+    {
+      "test": "generated_tests/test_sum_even_at_odd_indices.py::test_sum_even_at_odd_indices_negative_numbers",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "     +  where -12 = sum_even_at_odd_indices([-2, -4, -6, -8])"
+    },
+    {
+      "test": "generated_tests/test_sum_odd_at_even_indices.py::test_edge_case_no_odd_at_even_indices",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "     +  where 9 = sum_odd_at_even_indices([1, 2, 3, 4, 5])"
+    },
+    {
+      "test": "generated_tests/test_truncate_number.py::test_normal_behavior",
+      "type": "Semantic (assertion failure)",
+      "declared_reason": "Unannotated failure; inspect the runtime message.",
+      "error": "     +  where 0.12299999999999933 = truncate_number(10.123)"
+    }
+  ],
+  "attempt_number": 4,
+  "run_index": 3
+}

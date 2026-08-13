@@ -1,0 +1,88 @@
+{
+  "n_runs": 3,
+  "correctness_rate": {
+    "mean": 89.8,
+    "stdev": 2.12,
+    "min": 87.5,
+    "max": 91.7,
+    "ci_95": [
+      87.4,
+      92.2
+    ],
+    "all_values": [
+      91.7,
+      90.1,
+      87.5
+    ]
+  },
+  "hallucination_rate": {
+    "mean": 10.2,
+    "stdev": 2.12,
+    "min": 8.3,
+    "max": 12.5,
+    "all_values": [
+      8.3,
+      9.9,
+      12.5
+    ]
+  },
+  "per_function_volatility": [
+    {
+      "function": "truncate_number",
+      "runs_with_hallucination": 3,
+      "runs_total": 3,
+      "failure_rate_percent": 100.0
+    },
+    {
+      "function": "anti_shuffle",
+      "runs_with_hallucination": 3,
+      "runs_total": 3,
+      "failure_rate_percent": 100.0
+    },
+    {
+      "function": "double_the_difference",
+      "runs_with_hallucination": 3,
+      "runs_total": 3,
+      "failure_rate_percent": 100.0
+    },
+    {
+      "function": "add_elements",
+      "runs_with_hallucination": 3,
+      "runs_total": 3,
+      "failure_rate_percent": 100.0
+    },
+    {
+      "function": "greatest_common_divisor",
+      "runs_with_hallucination": 3,
+      "runs_total": 3,
+      "failure_rate_percent": 100.0
+    },
+    {
+      "function": "sum_odd_at_even_indices",
+      "runs_with_hallucination": 3,
+      "runs_total": 3,
+      "failure_rate_percent": 100.0
+    },
+    {
+      "function": "find_max",
+      "runs_with_hallucination": 2,
+      "runs_total": 3,
+      "failure_rate_percent": 66.7
+    },
+    {
+      "function": "sum_even_at_odd_indices",
+      "runs_with_hallucination": 1,
+      "runs_total": 3,
+      "failure_rate_percent": 33.3
+    },
+    {
+      "function": "multiply",
+      "runs_with_hallucination": 1,
+      "runs_total": 3,
+      "failure_rate_percent": 33.3
+    }
+  ],
+  "successful_runs": 3,
+  "failed_attempts": 1,
+  "total_attempts": 4
+}

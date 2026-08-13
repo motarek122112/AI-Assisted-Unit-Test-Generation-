@@ -11,12 +11,13 @@ Two modes:
 2. MOCK MODE:
    Used when no API key is available, using recorded completions.
 """
-
+# Improved prompt for Groq live inference.
 from __future__ import annotations
 
 import ast
 import os
 import re
+import time
 import textwrap
 from typing import Final
 
@@ -26,17 +27,24 @@ MODEL_NAME: Final[str] = os.environ.get(
     "openai/gpt-oss-20b",
 )
 
-MAX_ATTEMPTS: Final[int] = int(
-    os.environ.get("GROQ_MAX_ATTEMPTS", "3")
-)
+MAX_ATTEMPTS: Final[int] = 3
 
-TEMPERATURE: Final[float] = float(
-    os.environ.get("GROQ_TEMPERATURE", "0.1")
-)
+# Rate-limit handling (Groq's free tier enforces a tokens-per-minute
+# cap; long multi-run experiments will hit it repeatedly). These
+# retries are independent of MAX_ATTEMPTS above, which governs
+# content-validation retries, not API-level throttling.
+MAX_RATE_LIMIT_RETRIES: Final[int] = 8
+DEFAULT_RATE_LIMIT_WAIT_SECONDS: Final[float] = 20.0
 
-MAX_COMPLETION_TOKENS: Final[int] = int(
-    os.environ.get("GROQ_MAX_TOKENS", "2500")
-)
+# If Groq reports a required wait longer than this, it almost always
+# means a larger quota window has been exhausted (e.g. tokens-per-day,
+# not just tokens-per-minute) rather than a normal short-lived
+# per-minute throttle. Blocking and sleeping for 5-15+ minutes per call
+# makes a 10-run experiment impractical and can silently burn hours.
+# Instead, fail this attempt immediately with a clear message; the
+# fault-tolerant loop in src/multi_run.py will log it and move on.
+MAX_SINGLE_RATE_LIMIT_WAIT_SECONDS: Final[float] = 45.0
+
 
 def _build_prompt(
     function_name: str,
@@ -181,6 +189,78 @@ def _validate_generated_code(
     return True, ""
 
 
+def _extract_wait_seconds(exc: Exception) -> float:
+    """
+    Best-effort extraction of how long to wait before retrying, from
+    (in priority order): a Retry-After response header, or the
+    "Please try again in X.Xs" text Groq includes in its 429 message
+    body. Falls back to DEFAULT_RATE_LIMIT_WAIT_SECONDS if neither is
+    present.
+    """
+    response = getattr(exc, "response", None)
+    if response is not None:
+        header_value = response.headers.get("retry-after")
+        if header_value:
+            try:
+                return float(header_value)
+            except ValueError:
+                pass
+
+    match = re.search(r"try again in ([\d.]+)s", str(exc))
+    if match:
+        try:
+            return float(match.group(1))
+        except ValueError:
+            pass
+
+    return DEFAULT_RATE_LIMIT_WAIT_SECONDS
+
+
+def _create_completion_with_retry(client, **kwargs):
+    """
+    Call client.chat.completions.create(**kwargs), automatically
+    retrying on Groq rate-limit errors (HTTP 429) with a wait time
+    read from the error itself, up to MAX_RATE_LIMIT_RETRIES times.
+    This is required for src/multi_run.py, which issues ~20 calls per
+    run and can easily exceed Groq's free-tier tokens-per-minute cap
+    over a 10-run experiment.
+    """
+    import groq
+
+    for retry in range(1, MAX_RATE_LIMIT_RETRIES + 1):
+        try:
+            return client.chat.completions.create(**kwargs)
+        except groq.RateLimitError as exc:
+            wait_seconds = _extract_wait_seconds(exc) + 1.0  # small safety buffer
+
+            if wait_seconds > MAX_SINGLE_RATE_LIMIT_WAIT_SECONDS:
+                raise RuntimeError(
+                    f"Groq requested a {wait_seconds:.0f}s wait before "
+                    "retrying, which exceeds this project's "
+                    f"{MAX_SINGLE_RATE_LIMIT_WAIT_SECONDS:.0f}s cap. This "
+                    "usually means a larger quota window (e.g. tokens-per-"
+                    "day, not just tokens-per-minute) has been exhausted "
+                    "for this account/model, not a normal short-lived "
+                    "throttle. Check https://console.groq.com/settings/"
+                    "limits for your account's actual limits and usage. "
+                    "Waiting this long per call would make a multi-run "
+                    "experiment impractical, so this attempt is failing "
+                    "fast instead; src/multi_run.py will log it and move "
+                    "on to the next attempt rather than blocking."
+                ) from exc
+
+            print(
+                f"  Rate limit hit (retry {retry}/{MAX_RATE_LIMIT_RETRIES}); "
+                f"waiting {wait_seconds:.1f}s before retrying..."
+            )
+            time.sleep(wait_seconds)
+
+    # One final attempt; if this also fails, let the exception propagate
+    # so the caller (generate_tests.py / multi_run.py) sees a clear error
+    # instead of silently looping forever.
+    return client.chat.completions.create(**kwargs)
+
+
 def _call_live_model(
     function_name: str,
     function_source: str,
@@ -203,7 +283,8 @@ def _call_live_model(
     last_error = "Unknown error."
 
     for attempt in range(1, MAX_ATTEMPTS + 1):
-        response = client.chat.completions.create(
+        response = _create_completion_with_retry(
+            client,
             model=MODEL_NAME,
             messages=[
                 {
@@ -220,8 +301,8 @@ def _call_live_model(
                     "content": prompt,
                 },
             ],
-            temperature=TEMPERATURE,
-            max_completion_tokens=MAX_COMPLETION_TOKENS,
+            temperature=0.1,
+            max_completion_tokens=1400,
             reasoning_effort="low",
         )
 

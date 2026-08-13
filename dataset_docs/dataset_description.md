@@ -1,7 +1,7 @@
 # Dataset Description (v2 — Real Public Benchmark Data)
 
 ## Source
-
+Dataset version: HumanEval subset (20 functions).
 This dataset uses **20 real functions drawn from HumanEval**
 (Chen et al., "Evaluating Large Language Models Trained on Code,"
 arXiv:2107.03374, 2021), the standard benchmark OpenAI released for

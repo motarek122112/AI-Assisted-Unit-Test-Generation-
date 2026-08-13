@@ -12,6 +12,6 @@ def test_add_with_zero():
 
 def test_add_invalid_input():
     with pytest.raises(TypeError):
-        add("a", 1)
+        add("a", 3)
     with pytest.raises(TypeError):
-        add(1, None)
+        add(4, None)
