@@ -97,7 +97,7 @@ a repeated-run statistical protocol).
 
 ```bash
 export GROQ_API_KEY="your-key-here"
-python src/multi_run.py --runs 10
+python src/multi_run.py --runs 3
 ```
 
 Produces `results/multi_run_summary.md` / `.json` with mean, standard
